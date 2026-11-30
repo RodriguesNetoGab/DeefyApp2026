@@ -8,7 +8,10 @@ class AddPodcastTrackAction extends Action
 {
     public function execute(): string
     {
-
+        $idPlaylist = $_SESSION['playlist_courante'] ?? null;
+        if ($idPlaylist === null) {
+            return '<h1>Ajouter une piste</h1><p>Choisis d’abord une playlist. <a href="?action=playlists">Voir mes playlists</a>.</p>';
+        }
 
         $pdo = ConnectionFactory::getConnection();
         $verification = $pdo->prepare('SELECT id, nom FROM playlist WHERE id = ?');
